@@ -1,0 +1,49 @@
+---
+description: Enforce conventional commit message format for all git commits
+alwaysApply: true
+---
+
+# Commit Messages
+
+This project uses **commitlint** with conventional commits. Every commit message MUST follow this format:
+
+```
+type: subject
+```
+
+or with optional scope:
+
+```
+type(scope): subject
+```
+
+## Allowed types
+
+`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`, `config`
+
+## Rules
+
+- Type is **required** and **lowercase**
+- Subject is **required**, no period at the end
+- Header: **10–100 characters**
+- Body lines: max **200 characters**
+
+## Examples
+
+```
+feat: add API client with error handling
+fix: handle null meals response from TheMealDB
+docs: update PLAN.md with phase 1 progress
+config: add commitlint and husky
+refactor(api): extract response validators
+test: add parseMeasure unit tests
+```
+
+## ❌ Invalid
+
+```
+added stuff                     → missing type
+Feat: uppercase type            → type must be lowercase
+feat: add api.                  → no trailing period
+feat: ok                        → too short (min 10 chars)
+```
