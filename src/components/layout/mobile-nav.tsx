@@ -31,7 +31,7 @@ export function MobileNav() {
         <nav aria-label="Mobile" className="px-2">
           <NavLinks
             className="flex flex-col gap-1"
-            linkClassName="block text-base"
+            linkClassName="block text-base hover:bg-secondary aria-[current=page]:bg-secondary"
             onNavigate={() => setOpen(false)}
           />
         </nav>

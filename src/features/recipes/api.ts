@@ -174,5 +174,6 @@ export async function getAreas(): Promise<Cuisine[]> {
     `${BASE_URL}/list.php?a=list`,
     isAreasResponse,
   );
-  return data.meals.map((a) => ({ name: a.strArea }));
+  const names = new Set(data.meals.map((a) => a.strArea).filter(Boolean));
+  return [...names].map((name) => ({ name }));
 }

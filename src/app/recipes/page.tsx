@@ -4,6 +4,6 @@ export const metadata: Metadata = { title: "Discover – Mealio" };
 
 export default function DiscoverPage() {
   return (
-    <h1 className="text-3xl font-semibold tracking-tight">Discover recipes</h1>
+    <h1 className="text-4xl text-primary">Discover recipes</h1>
   );
 }

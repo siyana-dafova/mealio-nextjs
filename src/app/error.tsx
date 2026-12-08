@@ -17,7 +17,7 @@ export default function Error({
 
   return (
     <section className="flex flex-col items-start gap-4">
-      <h1 className="text-3xl font-semibold tracking-tight">
+      <h1 className="text-4xl text-primary">
         Something went wrong
       </h1>
       <p className="text-muted-foreground">

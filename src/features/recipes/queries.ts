@@ -102,6 +102,7 @@ function combineFeatured(results: UseQueryResult<Recipe | null>[]) {
       .filter((r): r is Recipe => r != null),
     isPending: results.some((r) => r.isPending),
     isError: results.some((r) => r.isError),
+    error: results.find((r) => r.error)?.error ?? null,
     refetch: () => Promise.all(results.map((r) => r.refetch())),
   };
 }

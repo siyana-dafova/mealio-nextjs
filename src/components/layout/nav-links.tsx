@@ -3,17 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
-
-export const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/recipes", label: "Discover" },
-  { href: "/favorites", label: "Favorites" },
-  { href: "/planner", label: "Planner" },
-  { href: "/shopping-list", label: "Shopping list" },
-] as const;
+import { NAV_LINKS } from "./nav-config";
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -41,7 +33,7 @@ export function NavLinks({
               aria-current={active ? "page" : undefined}
               onClick={onNavigate}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
+                "relative rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:text-foreground",
                 linkClassName,
               )}
             >
